@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>Câu trả lời ngắn &amp; Tự luận — SPQM Review</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="appHeader" class="app-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>📖 Câu trả lời ngắn &amp; Tự luận</h1>
+      <p>Toàn bộ <strong>19 câu trả lời ngắn (Part II)</strong> và <strong>8 câu tự luận tình huống — 32 ý (Part III)</strong> kèm đáp án chuẩn theo 14 slide bài giảng hiển thị ngay bên dưới từng câu.</p>
+      <div style="margin-top:12px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:5px;">
+          <span id="writtenProgressText">Đã thuộc: 0/51 ý (0%)</span>
+          <span>Đánh dấu "Đã thuộc" để theo dõi</span>
+        </div>
+        <div class="progress-track" style="background:rgba(255,255,255,0.22);">
+          <div id="writtenProgressFill" class="progress-fill" style="width:0%;background:#4ade80;"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pill-tabs" role="tablist">
+      <button type="button" class="pill-tab active" data-part="all">Tất cả (27 câu)</button>
+      <button type="button" class="pill-tab" data-part="short">Part II: Trả lời ngắn (19)</button>
+      <button type="button" class="pill-tab" data-part="essay">Part III: Tự luận (8 tình huống / 32 ý)</button>
+    </div>
+
+    <section class="written-toolbar">
+      <div class="written-search-row">
+        <input
+          type="search"
+          id="writtenSearchInput"
+          class="input"
+          placeholder="🔍 Tìm nhanh theo từ khóa (VD: CMMI, DMAIC, ITIL, ISO 9001, baseline...)"
+        />
+        <select id="writtenTopicFilter" class="select" aria-label="Lọc theo bài giảng"></select>
+      </div>
+      <div class="toggle-list">
+        <label class="check-label">
+          <input type="checkbox" id="hideAnswersChk" />
+          <span>🙈 Chế độ tự nhẩm (làm mờ đáp án, chạm để mở)</span>
+        </label>
+        <label class="check-label">
+          <input type="checkbox" id="showViChk" checked />
+          <span>🇻🇳 Hiện tóm tắt gợi ý tiếng Việt</span>
+        </label>
+      </div>
+    </section>
+
+    <section id="writtenContent"></section>
+  </main>
+
+  <nav id="appBottomNav" class="app-bottom-nav" aria-label="Điều hướng di động"></nav>
+
+  <script src="js/data-mcq.js"></script>
+  <script src="js/data-written.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/written.js"></script>
+</body>
+</html>

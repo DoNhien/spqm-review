@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>SPQM Review — Ôn tập Software Process &amp; Quality Management</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="appHeader" class="app-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>Software Process &amp; Quality Management</h1>
+      <p>Hệ thống ôn tập bám sát đề cương <strong>SPQM Exam Review Guide</strong> và 14 file bài giảng chính thức — tối ưu học trên điện thoại &amp; máy tính.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">45 Trắc nghiệm</span>
+        <span class="hero-pill">19 Trả lời ngắn</span>
+        <span class="hero-pill">8 Tự luận (32 ý)</span>
+        <span class="hero-pill">Tự lưu câu hay sai</span>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Thống kê ôn tập">
+      <div class="stat-box stat-primary">
+        <div class="stat-label">Lượt kiểm tra</div>
+        <div class="stat-value" id="statAttempts">0</div>
+        <div class="stat-sub">Thi lại không giới hạn</div>
+      </div>
+      <div class="stat-box stat-success">
+        <div class="stat-label">Điểm cao nhất</div>
+        <div class="stat-value" id="statBest">—</div>
+        <div class="stat-sub">Trắc nghiệm</div>
+      </div>
+      <div class="stat-box stat-danger">
+        <div class="stat-label">Câu hay sai</div>
+        <div class="stat-value" id="statWeak">0</div>
+        <div class="stat-sub" id="statWeakSub">Tự động lưu khi làm sai</div>
+      </div>
+      <div class="stat-box stat-accent">
+        <div class="stat-label">Ngắn &amp; Tự luận</div>
+        <div class="stat-value" id="statWritten">0/51</div>
+        <div class="stat-sub">Số ý đã đánh dấu thuộc</div>
+      </div>
+    </section>
+
+    <section class="action-grid" aria-label="Bắt đầu học nhanh">
+      <a href="quiz.html" class="action-card">
+        <div>
+          <div class="action-card-icon">📝</div>
+          <h3>Thi thử Trắc nghiệm</h3>
+          <p>Mô phỏng đề kiểm tra 45 câu có đồng hồ đếm ngược, trộn câu/đáp án, gắn cờ xem lại và chấm điểm chi tiết theo từng bài giảng.</p>
+        </div>
+        <div class="action-card-cta">Bắt đầu làm bài →</div>
+      </a>
+
+      <a href="mistakes.html" id="weakActionCard" class="action-card highlight-danger">
+        <div>
+          <div class="action-card-icon">🎯</div>
+          <h3>Ôn câu hay trả lời sai</h3>
+          <p id="weakActionDesc">Mỗi khi trả lời sai trong bài thi, hệ thống sẽ tự động gom câu đó vào đây để bạn luyện riêng.</p>
+        </div>
+        <div class="action-card-cta" id="weakActionCta">Mở ngân hàng câu hay sai →</div>
+      </a>
+
+      <a href="written.html" class="action-card">
+        <div>
+          <div class="action-card-icon">📖</div>
+          <h3>Trả lời ngắn &amp; Tự luận</h3>
+          <p>Trang học riêng gồm 19 câu trả lời ngắn và 8 câu tự luận tình huống (32 ý) kèm đáp án chuẩn slide hiển thị ngay dưới từng câu.</p>
+        </div>
+        <div class="action-card-cta">Mở trang Trả lời ngắn &amp; Tự luận →</div>
+      </a>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">
+        <span>📊 Độ vững kiến thức theo từng bài giảng</span>
+        <span style="font-size:0.78rem;font-weight:600;color:var(--text-muted);">Chạm bài giảng để luyện riêng</span>
+      </h2>
+      <div id="topicBreakdown" class="topic-list"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">
+        <span>🕒 Lịch sử các lượt kiểm tra gần đây</span>
+        <a href="quiz.html" class="btn btn-primary btn-sm">+ Làm đề mới</a>
+      </h2>
+      <div id="historyList"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title"><span>💾 Đồng bộ &amp; Quản lý tiến độ (Laptop ↔ Điện thoại)</span></h2>
+      <p style="margin:0 0 12px;font-size:0.88rem;color:var(--text-muted);">
+        Dữ liệu câu hay sai và lịch sử làm bài được lưu tự động trên trình duyệt máy này. Bạn có thể xuất tệp sao lưu để chuyển tiến độ giữa laptop và điện thoại.
+      </p>
+      <div class="btn-row">
+        <button type="button" id="exportDataBtn" class="btn btn-secondary btn-sm">⬇️ Xuất sao lưu (.json)</button>
+        <button type="button" id="importDataBtn" class="btn btn-secondary btn-sm">⬆️ Nhập sao lưu</button>
+        <input type="file" id="importFileInput" accept="application/json" class="hidden" />
+        <button type="button" id="resetDataBtn" class="btn btn-danger-soft btn-sm">🗑️ Xóa dữ liệu ôn tập</button>
+      </div>
+    </section>
+  </main>
+
+  <nav id="appBottomNav" class="app-bottom-nav" aria-label="Điều hướng di động"></nav>
+
+  <script src="js/data-mcq.js"></script>
+  <script src="js/data-written.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

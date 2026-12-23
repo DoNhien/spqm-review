@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>Thi Trắc Nghiệm — SPQM Review</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="appHeader" class="app-header"></header>
+
+  <main class="container">
+    <!-- 1. SETUP VIEW -->
+    <section id="setupView">
+      <div class="page-hero">
+        <h1>📝 Hệ thống Kiểm tra Trắc nghiệm</h1>
+        <p>45 câu hỏi chuẩn theo <strong>Part I – Multiple-choice questions</strong>. Làm bài nhiều lần không giới hạn, tự động ghi nhớ các câu bạn hay trả lời sai.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">1. Chọn chế độ làm bài</h2>
+        <div class="mode-cards">
+          <button type="button" class="mode-option selected" data-mode="exam">
+            <strong>📋 Thi thử như kiểm tra</strong>
+            <span>Chọn hết rồi nộp bài mới chấm điểm, có đồng hồ &amp; bảng nhảy câu giống thi thật.</span>
+          </button>
+          <button type="button" class="mode-option" data-mode="practice">
+            <strong>⚡ Luyện tập chấm ngay</strong>
+            <span>Chọn đáp án là hiện ngay đúng/sai, giải thích và trích nguồn slide bài giảng.</span>
+          </button>
+          <button type="button" class="mode-option" data-mode="weak" id="weakModeCard">
+            <strong>🎯 Ôn câu hay sai</strong>
+            <span id="weakModeSub">Chỉ làm lại những câu bạn từng trả lời sai hoặc đánh dấu khó.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">2. Tùy chỉnh đề thi</h2>
+        <div class="form-grid form-grid-2">
+          <div class="field" id="topicFieldWrap">
+            <label for="topicFilter">Phạm vi bài giảng</label>
+            <select id="topicFilter" class="select"></select>
+          </div>
+
+          <div class="field" id="countFieldWrap">
+            <label for="countSelect">Số lượng câu hỏi</label>
+            <select id="countSelect" class="select">
+              <option value="ALL" selected>Tất cả câu trong phạm vi (mặc định 45 câu)</option>
+              <option value="30">30 câu ngẫu nhiên</option>
+              <option value="20">20 câu ngẫu nhiên</option>
+              <option value="10">10 câu nhanh</option>
+            </select>
+          </div>
+
+          <div class="field" id="timerFieldWrap">
+            <label for="timerSelect">Giới hạn thời gian</label>
+            <select id="timerSelect" class="select">
+              <option value="0">Không giới hạn thời gian</option>
+              <option value="15">15 phút</option>
+              <option value="30" selected>30 phút (gợi ý cho 45 câu)</option>
+              <option value="45">45 phút</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;" class="toggle-list">
+          <label class="check-label">
+            <input type="checkbox" id="shuffleQuestionsChk" checked />
+            <span>Trộn thứ tự câu hỏi mỗi lần thi</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="shuffleOptionsChk" checked />
+            <span>Trộn thứ tự đáp án A / B / C / D</span>
+          </label>
+        </div>
+
+        <div style="margin-top:20px;">
+          <button type="button" id="startQuizBtn" class="btn btn-primary btn-block">
+            🚀 Bắt đầu làm bài
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ACTIVE QUIZ VIEW -->
+    <section id="activeView" class="hidden">
+      <div class="quiz-topbar">
+        <div class="quiz-status-bar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="progressCounter">Câu 1 / 45</strong>
+            <span id="answeredCounter" class="badge badge-muted">Đã chọn: 0/45</span>
+            <span id="timerPill" class="timer-pill hidden">⏱ 30:00</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="togglePaletteBtn" class="btn btn-secondary btn-sm">📋 Bảng câu</button>
+            <button type="button" id="submitQuizBtn" class="btn btn-primary btn-sm">Nộp bài</button>
+          </div>
+        </div>
+        <div class="progress-track" style="margin-top:8px;">
+          <div id="quizProgressFill" class="progress-fill" style="width:0%"></div>
+        </div>
+
+        <div id="paletteBox" class="card hidden" style="margin-top:10px;margin-bottom:0;padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:var(--text-muted);">
+            <span>Chạm số để chuyển nhanh · Chấm vàng = đã gắn cờ xem lại</span>
+            <button type="button" id="quitQuizBtn" class="btn btn-danger-soft btn-sm">Thoát bài</button>
+          </div>
+          <div id="paletteGrid" class="palette-grid"></div>
+        </div>
+      </div>
+
+      <article id="questionContainer" class="question-card"></article>
+
+      <div class="quiz-footer-nav">
+        <button type="button" id="prevBtn" class="btn btn-secondary">← Câu trước</button>
+        <button type="button" id="nextBtn" class="btn btn-primary">Câu tiếp →</button>
+      </div>
+    </section>
+
+    <!-- 3. RESULT & REVIEW VIEW -->
+    <section id="resultView" class="hidden">
+      <div class="score-banner">
+        <div id="scoreCircle" class="score-circle">
+          <strong id="scoreMain">0%</strong>
+          <span id="scoreFraction">0/45</span>
+        </div>
+        <h2 id="scoreVerdict" style="margin:0 0 6px;font-size:1.15rem;"></h2>
+        <p id="scoreMeta" style="margin:0 0 16px;font-size:0.88rem;color:var(--text-muted);"></p>
+        <div class="btn-row" style="justify-content:center;">
+          <button type="button" id="retryWrongBtn" class="btn btn-danger hidden">🎯 Làm lại câu vừa sai</button>
+          <button type="button" id="retakeSameBtn" class="btn btn-primary">🔄 Thi lại (trộn đề mới)</button>
+          <button type="button" id="newSetupBtn" class="btn btn-secondary">⚙️ Chọn đề khác</button>
+          <a href="mistakes.html" class="btn btn-secondary">📌 Ngân hàng câu hay sai</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📊 Kết quả theo từng bài giảng</h3>
+        <div id="resultTopicBreakdown" class="topic-list"></div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <h3 style="margin:0 0 10px;font-size:1.1rem;">🔍 Chi tiết đáp án &amp; Trích nguồn slide</h3>
+        <div class="pill-tabs">
+          <button type="button" class="pill-tab active" data-review-filter="all">Tất cả câu</button>
+          <button type="button" class="pill-tab" data-review-filter="wrong">Chỉ câu làm sai</button>
+          <button type="button" class="pill-tab" data-review-filter="flagged">Câu đã gắn cờ 🚩</button>
+        </div>
+      </div>
+
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <nav id="appBottomNav" class="app-bottom-nav" aria-label="Điều hướng di động"></nav>
+
+  <script src="js/data-mcq.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

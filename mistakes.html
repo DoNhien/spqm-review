@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>Câu hỏi hay sai — SPQM Review</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="appHeader" class="app-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>🎯 Ngân hàng câu hỏi dễ trả lời sai</h1>
+      <p>Tự động lưu và xếp hạng theo số lần sai / tỷ lệ sai qua mọi lượt kiểm tra. Trả lời đúng <strong>2 lần liên tiếp</strong> câu đó sẽ được đánh dấu đã khắc phục.</p>
+    </section>
+
+    <div class="pill-tabs" role="tablist">
+      <button type="button" class="pill-tab active" data-tab="active">
+        Chưa khắc phục (<span id="tabActiveCount">0</span>)
+      </button>
+      <button type="button" class="pill-tab" data-tab="all_wrong">
+        Tất cả từng sai (<span id="tabAllCount">0</span>)
+      </button>
+      <button type="button" class="pill-tab" data-tab="starred">
+        Đánh dấu khó ⭐ (<span id="tabStarredCount">0</span>)
+      </button>
+    </div>
+
+    <div class="btn-row" style="margin-bottom:14px;">
+      <button type="button" id="startDrillBtn" class="btn btn-primary" disabled>
+        🎯 Làm bài luyện tập
+      </button>
+      <button type="button" id="toggleRevealAllBtn" class="btn btn-secondary">
+        👁 Hiện tất cả đáp án
+      </button>
+    </div>
+
+    <section id="mistakeList"></section>
+  </main>
+
+  <nav id="appBottomNav" class="app-bottom-nav" aria-label="Điều hướng di động"></nav>
+
+  <script src="js/data-mcq.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/mistakes.js"></script>
+</body>
+</html>
