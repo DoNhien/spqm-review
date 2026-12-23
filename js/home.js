@@ -82,11 +82,15 @@
       return `
         <div class="topic-row">
           <div class="topic-row-name">
-            <a href="quiz.html?topic=${encodeURIComponent(t.id)}" style="color:inherit;">
+            <a href="study.html?topic=${encodeURIComponent(t.id)}" style="color:inherit;">
               ${window.SPQMUI.escapeHtml(t.name)}
             </a>
           </div>
-          <div class="topic-row-meta">${metaText}</div>
+          <div class="topic-actions">
+            <span class="topic-row-meta">${metaText}</span>
+            <a href="study.html?topic=${encodeURIComponent(t.id)}&autostart=1" class="topic-chip-link">Học</a>
+            <a href="quiz.html?topic=${encodeURIComponent(t.id)}" class="topic-chip-link">Thi</a>
+          </div>
           <div class="topic-row-bar">
             <div class="progress-track">
               <div class="progress-fill ${barCls}" style="width:${att > 0 ? Math.max(pct, 4) : 0}%"></div>
@@ -107,7 +111,14 @@
     } else {
       histEl.innerHTML = attempts.slice(0, 10).map(a => {
         const cls = a.scorePct >= 80 ? "badge-success" : a.scorePct >= 50 ? "badge-warning" : "badge-danger";
-        const modeLabel = a.mode === "exam" ? "Thi thử" : a.mode === "weak" ? "Ôn câu hay sai" : "Luyện tập";
+        const modeLabel = a.mode === "exam"
+          ? "Kiểm tra"
+          : a.mode === "study"
+            ? "Chế độ Học"
+            : a.mode === "weak"
+              ? "Ôn câu hay sai"
+              : "Luyện tập";
+        const scoreTen = a.total ? ((a.correct / a.total) * 10).toFixed(1) : "0.0";
         return `
           <div class="history-item">
             <div>
@@ -120,7 +131,7 @@
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
-              <span class="badge ${cls}">${a.correct}/${a.total} (${a.scorePct}%)</span>
+              <span class="badge ${cls}">${scoreTen}/10 · ${a.correct}/${a.total} (${a.scorePct}%)</span>
             </div>
           </div>
         `;

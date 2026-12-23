@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>Chế độ Học — Chấm điểm từng câu | SPQM Review</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="appHeader" class="app-header"></header>
+
+  <main class="container">
+    <!-- 1. STUDY SETUP VIEW -->
+    <section id="studySetupView">
+      <div class="page-hero">
+        <h1>🎓 Chế độ Học (Chấm điểm ngay từng câu)</h1>
+        <p>Tương tự bài kiểm tra trắc nghiệm nhưng <strong>chấm điểm trực tiếp ngay sau mỗi câu bạn trả lời</strong>, hiện điểm theo thang 10, đúng/sai, giải thích chi tiết và trích nguồn slide bài giảng.</p>
+        <div class="hero-pills">
+          <span class="hero-pill">⚡ Chấm điểm tức thì</span>
+          <span class="hero-pill">📊 Điểm thang 10 cập nhật liên tục</span>
+          <span class="hero-pill">📚 Giải thích + Nguồn slide</span>
+          <span class="hero-pill">🎯 Tự lưu câu sai</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">1. Chọn bộ câu hỏi để học</h2>
+        <div class="mode-cards">
+          <button type="button" class="mode-option selected" data-study-preset="all">
+            <strong>📚 Học theo bài giảng</strong>
+            <span>Chọn toàn bộ 45 câu hoặc học tập trung từng Lecture / Step cụ thể.</span>
+          </button>
+          <button type="button" class="mode-option" data-study-preset="unmastered">
+            <strong>🆕 Ưu tiên câu chưa vững</strong>
+            <span id="unmasteredPresetSub">Học trước các câu chưa làm hoặc còn hay trả lời sai.</span>
+          </button>
+          <button type="button" class="mode-option" data-study-preset="weak">
+            <strong>🎯 Học lại câu hay sai</strong>
+            <span id="weakPresetSub">Chỉ học kỹ những câu từng làm sai hoặc đã đánh dấu ⭐ khó.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">2. Tùy chỉnh phiên học</h2>
+        <div class="form-grid form-grid-2" id="studyFilterFields">
+          <div class="field">
+            <label for="studyTopicFilter">Phạm vi bài giảng</label>
+            <select id="studyTopicFilter" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="studyCountSelect">Số lượng câu hỏi</label>
+            <select id="studyCountSelect" class="select">
+              <option value="ALL" selected>Tất cả câu trong phạm vi (mặc định 45 câu)</option>
+              <option value="30">30 câu</option>
+              <option value="20">20 câu</option>
+              <option value="10">10 câu học nhanh</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;" class="toggle-list">
+          <label class="check-label">
+            <input type="checkbox" id="studyShuffleQuestionsChk" />
+            <span>Trộn thứ tự câu hỏi (bỏ chọn để học lần lượt từ đầu đến cuối)</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="studyShuffleOptionsChk" checked />
+            <span>Trộn thứ tự đáp án A / B / C / D</span>
+          </label>
+        </div>
+
+        <div style="margin-top:20px;">
+          <button type="button" id="startStudyBtn" class="btn btn-primary btn-block">
+            🎓 Bắt đầu học ngay
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ACTIVE STUDY VIEW -->
+    <section id="studyActiveView" class="hidden">
+      <div class="quiz-topbar">
+        <div class="quiz-status-bar">
+          <div class="live-score-row">
+            <strong id="studyProgressCounter">Câu 1 / 45</strong>
+            <span id="liveScorePill" class="score-pill">Điểm: — / 10</span>
+            <span id="liveCorrectBadge" class="badge badge-success">✓ 0</span>
+            <span id="liveWrongBadge" class="badge badge-danger">✗ 0</span>
+            <span id="liveStreakBadge" class="badge badge-warning hidden">🔥 Chuỗi 0</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="studyTogglePaletteBtn" class="btn btn-secondary btn-sm">📋 Bảng câu</button>
+            <button type="button" id="finishStudyBtn" class="btn btn-primary btn-sm">Tổng kết</button>
+          </div>
+        </div>
+
+        <div class="segmented-progress" aria-label="Tiến độ chấm điểm trực tiếp">
+          <div id="segCorrect" class="seg-correct" style="width:0%"></div>
+          <div id="segWrong" class="seg-wrong" style="width:0%"></div>
+        </div>
+
+        <div id="studyPaletteBox" class="card hidden" style="margin-top:10px;margin-bottom:0;padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.82rem;color:var(--text-muted);">
+            <span>Xanh = Đúng · Đỏ = Sai · Chạm số để nhảy câu</span>
+            <button type="button" id="quitStudyBtn" class="btn btn-danger-soft btn-sm">Thoát phiên học</button>
+          </div>
+          <div id="studyPaletteGrid" class="palette-grid"></div>
+        </div>
+      </div>
+
+      <article id="studyQuestionContainer" class="question-card"></article>
+
+      <div class="quiz-footer-nav">
+        <button type="button" id="studyPrevBtn" class="btn btn-secondary">← Câu trước</button>
+        <button type="button" id="studyNextBtn" class="btn btn-primary">Câu tiếp →</button>
+      </div>
+    </section>
+
+    <!-- 3. STUDY SUMMARY VIEW -->
+    <section id="studyResultView" class="hidden">
+      <div class="score-banner">
+        <div id="studyScoreCircle" class="score-circle">
+          <strong id="studyScoreTen">0.0</strong>
+          <span id="studyScoreSub">/ 10 điểm</span>
+        </div>
+        <h2 id="studyVerdict" style="margin:0 0 6px;font-size:1.15rem;"></h2>
+        <p id="studyScoreMeta" style="margin:0 0 16px;font-size:0.88rem;color:var(--text-muted);"></p>
+        <div class="btn-row" style="justify-content:center;">
+          <button type="button" id="studyRetryWrongBtn" class="btn btn-danger hidden">🎯 Học lại câu vừa sai</button>
+          <button type="button" id="studyRestartBtn" class="btn btn-primary">🔄 Học lại bộ này</button>
+          <button type="button" id="studyNewSetupBtn" class="btn btn-secondary">⚙️ Chọn bài khác</button>
+          <a href="quiz.html" class="btn btn-secondary">📝 Chuyển sang Kiểm tra</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📊 Kết quả học theo từng bài giảng</h3>
+        <div id="studyTopicBreakdown" class="topic-list"></div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <h3 style="margin:0 0 10px;font-size:1.1rem;">🔍 Xem lại các câu đã học</h3>
+        <div class="pill-tabs">
+          <button type="button" class="pill-tab active" data-study-review="all">Tất cả đã trả lời</button>
+          <button type="button" class="pill-tab" data-study-review="wrong">Chỉ câu làm sai</button>
+          <button type="button" class="pill-tab" data-study-review="correct">Chỉ câu làm đúng</button>
+        </div>
+      </div>
+
+      <div id="studyReviewList"></div>
+    </section>
+  </main>
+
+  <nav id="appBottomNav" class="app-bottom-nav" aria-label="Điều hướng di động"></nav>
+
+  <script src="js/data-mcq.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/study.js"></script>
+</body>
+</html>

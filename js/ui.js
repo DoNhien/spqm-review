@@ -43,9 +43,10 @@
 
     const navItems = [
       { id: "home", href: "index.html", icon: "🏠", label: "Tổng quan" },
-      { id: "quiz", href: "quiz.html", icon: "📝", label: "Trắc nghiệm" },
-      { id: "mistakes", href: "mistakes.html", icon: "🎯", label: "Câu hay sai", badge: true },
-      { id: "written", href: "written.html", icon: "📖", label: "Ngắn & Tự luận" }
+      { id: "study", href: "study.html", icon: "🎓", label: "Học" },
+      { id: "quiz", href: "quiz.html", icon: "📝", label: "Kiểm tra" },
+      { id: "mistakes", href: "mistakes.html", icon: "🎯", label: "Hay sai", badge: true },
+      { id: "written", href: "written.html", icon: "📖", label: "Tự luận" }
     ];
 
     if (header) {

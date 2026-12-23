@@ -214,6 +214,31 @@
     el("answeredCounter").textContent = `Đã chọn: ${answeredCount}/${total}`;
     el("quizProgressFill").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
 
+    const liveScorePill = el("quizLiveScorePill");
+    if (liveScorePill) {
+      if (state.selectedMode === "practice" || state.selectedMode === "weak") {
+        let correctSoFar = 0;
+        Object.keys(state.answers).forEach(k => {
+          const i = parseInt(k, 10);
+          if (state.questions[i] && state.answers[k] === state.questions[i].correctDisplayKey) {
+            correctSoFar += 1;
+          }
+        });
+        liveScorePill.classList.remove("hidden");
+        if (answeredCount === 0) {
+          liveScorePill.textContent = "Điểm: — / 10";
+          liveScorePill.className = "score-pill";
+        } else {
+          const pct = Math.round((correctSoFar / answeredCount) * 100);
+          const scoreTen = ((correctSoFar / answeredCount) * 10).toFixed(1);
+          liveScorePill.textContent = `Điểm: ${scoreTen}/10 (${correctSoFar}/${answeredCount})`;
+          liveScorePill.className = "score-pill " + (pct >= 80 ? "good" : pct >= 50 ? "mid" : "low");
+        }
+      } else {
+        liveScorePill.classList.add("hidden");
+      }
+    }
+
     let statBadge = "";
     if (qStat && qStat.wrong > 0) {
       statBadge = `<span class="badge badge-danger" title="Lịch sử làm sai">Hay sai: ${qStat.wrong}/${qStat.attempts}</span>`;

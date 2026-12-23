@@ -238,7 +238,7 @@ button, input, select, textarea {
   background: var(--surface);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   z-index: 100;
   box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
 }
@@ -256,10 +256,11 @@ button, input, select, textarea {
   justify-content: center;
   gap: 3px;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  padding: 6px 4px;
+  padding: 6px 2px;
   position: relative;
+  white-space: nowrap;
 }
 
 .bottom-nav-item.active {
@@ -415,7 +416,13 @@ button, input, select, textarea {
 
 @media (min-width: 640px) {
   .action-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .action-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -463,6 +470,76 @@ button, input, select, textarea {
 
 .action-card.highlight-danger {
   border-color: rgba(220, 38, 38, 0.35);
+}
+
+.action-card.highlight-primary {
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+/* Live Score Bar (Study Mode) */
+.live-score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.score-pill {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.84rem;
+}
+
+.score-pill.good { background: var(--success-soft); color: var(--success); }
+.score-pill.mid  { background: var(--warning-soft); color: var(--warning); }
+.score-pill.low  { background: var(--danger-soft);  color: var(--danger); }
+
+.segmented-progress {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+  display: flex;
+  margin-top: 8px;
+}
+
+.seg-correct {
+  height: 100%;
+  background: var(--success);
+  transition: width 0.25s ease;
+}
+
+.seg-wrong {
+  height: 100%;
+  background: var(--danger);
+  transition: width 0.25s ease;
+}
+
+.topic-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topic-chip-link {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.topic-chip-link:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 
 /* Buttons */

@@ -5,7 +5,10 @@ Trang web ôn tập môn **Software Process and Quality Management (SPQM)** bám
 ## Tính năng chính
 
 1. **Tổng quan (`index.html`)**: Theo dõi số lượt thi, điểm cao nhất, số câu hay sai, độ vững theo từng bài giảng, lịch sử làm bài và xuất/nhập file sao lưu tiến độ (`.json`) giữa laptop và điện thoại.
-2. **Thi Trắc Nghiệm (`quiz.html`)**:
+2. **Chế độ Học — Chấm điểm ngay (`study.html`)**:
+   - Trả lời từng câu và được chấm điểm trực tiếp theo thang 10 (`Điểm: X.X/10`), hiện số câu đúng/sai, chuỗi đúng liên tiếp, thanh tiến độ xanh/đỏ, giải thích Anh–Việt và trích dẫn slide ngay sau khi chọn đáp án.
+   - Hỗ trợ học lần lượt từng bài giảng, ưu tiên câu chưa vững hoặc học lại câu hay sai; nếu dừng giữa chừng chỉ chấm theo số câu đã trả lời.
+3. **Kiểm tra Trắc Nghiệm (`quiz.html`)**:
    - Đầy đủ 45 câu trắc nghiệm (Part I).
    - 3 chế độ: **Thi thử như kiểm tra** (đếm ngược thời gian, bảng nhảy câu, gắn cờ xem lại), **Luyện tập chấm ngay**, và **Ôn câu hay sai**.
    - Hỗ trợ trộn câu hỏi, trộn đáp án A/B/C/D, thi lại không giới hạn và giải thích + trích dẫn số slide từng bài giảng.
