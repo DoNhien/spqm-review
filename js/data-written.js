@@ -6,16 +6,16 @@ window.SPQM_SHORT_ANSWERS = [
     id: 1,
     topicId: "L01",
     question: "Define a software process.",
-    answer: "A software process is a defined, structured set of coherent steps or activities used to develop, deliver, and maintain a software product or service that satisfies customer requirements.",
-    keyPointsVi: "Quy trình phần mềm là tập hợp các bước/hoạt động được định nghĩa rõ ràng, có cấu trúc nhằm xây dựng, bàn giao và bảo trì sản phẩm/dịch vụ phần mềm đáp ứng yêu cầu khách hàng.",
+    answer: "A defined set of steps or activities used to develop and maintain a software product.",
+    keyPointsVi: "Tập hợp các bước/hoạt động được định nghĩa để phát triển và bảo trì sản phẩm phần mềm.",
     source: "Lecture 01 (Slide 3), Lecture 02 (Slide 2), Lecture 04 (Slide 14)"
   },
   {
     id: 2,
     topicId: "L01",
     question: "Name four fundamental software process activities.",
-    answer: "1. Requirements analysis (software specification) — identifying what users and customers need.\n2. Software design — defining system architecture and detailed design.\n3. Implementation (coding) — building the software modules.\n4. Software testing / validation (and maintenance/evolution) — verifying that the software meets requirements and updating it over time.",
-    keyPointsVi: "4 hoạt động nền tảng: (1) Phân tích/đặc tả yêu cầu, (2) Thiết kế phần mềm, (3) Cài đặt/Lập trình, (4) Kiểm thử/Xác nhận (và Bảo trì/Tiến hóa).",
+    answer: "1. Requirements analysis\n2. Software design\n3. Implementation (coding)\n4. Software testing / validation (and maintenance)",
+    keyPointsVi: "1. Phân tích yêu cầu · 2. Thiết kế phần mềm · 3. Cài đặt (lập trình) · 4. Kiểm thử / xác nhận (và bảo trì).",
     source: "Lecture 04 (Slides 14, 16–17, 26), Lecture 06 (Slide 15)",
     externalNote: "Các hoạt động xuất hiện rải rác trong Lecture 04 (theo Sommerville); cách gom thành đúng 4 hoạt động nền tảng theo chuẩn Kỹ nghệ phần mềm."
   },
@@ -23,24 +23,24 @@ window.SPQM_SHORT_ANSWERS = [
     id: 3,
     topicId: "L02",
     question: "State two benefits of software process improvement.",
-    answer: "1. Higher product quality and reduced rework: Detecting defects earlier in the process prevents expensive defect propagation (the 10-to-1 cost escalation rule) and reduces internal/external failure costs.\n2. Improved efficiency and predictable delivery: Standardizing and simplifying workflows eliminates waste, yields more accurate project estimates, lowers costs (better ROI), and strengthens customer satisfaction.",
-    keyPointsVi: "2 lợi ích chính: (1) Nâng cao chất lượng sản phẩm & giảm làm lại (phát hiện lỗi sớm tránh chi phí tăng theo quy tắc 10-to-1); (2) Tăng hiệu suất, loại bỏ lãng phí, ước lượng chính xác và giao hàng đúng hạn hơn.",
+    answer: "1. Higher product quality with fewer defects and less rework.\n2. Better efficiency, lower cost, and more predictable on-time delivery.",
+    keyPointsVi: "1. Tăng chất lượng sản phẩm, giảm lỗi và giảm công làm lại (rework).\n2. Tăng hiệu suất, giảm chi phí và giao hàng đúng hạn hơn.",
     source: "Lecture 01 (Slides 6, 13), Lecture 02 (Slides 6–7, 10), Lecture 03 (Slides 7–10), Lecture 13 (Slide 18)"
   },
   {
     id: 4,
     topicId: "L02",
     question: "Why is a baseline important?",
-    answer: "A baseline captures quantitative measurements of current ('before') process performance prior to introducing changes. It is important because it provides an objective reference point to compare 'before and after' results, verify whether an improvement actually achieved its goal, and support future estimation and project control.",
-    keyPointsVi: "Đường cơ sở (baseline) lưu lại số liệu hiệu suất hiện tại trước khi thay đổi, làm chuẩn so sánh khách quan 'trước – sau' để kiểm chứng cải tiến có hiệu quả hay không và hỗ trợ ước lượng, kiểm soát dự án.",
+    answer: "It records current performance before changes so the team can compare \"before and after\" results and verify whether improvements worked.",
+    keyPointsVi: "Ghi nhận hiệu suất hiện tại trước khi thay đổi để so sánh \"trước – sau\" và kiểm chứng cải tiến có hiệu quả không.",
     source: "Lecture 04 (Slide 5), Lecture 09 (Slides 16, 19), Lecture 13 (Slides 13, 18–19)"
   },
   {
     id: 5,
     topicId: "L04",
     question: "What does CMMI stand for? State its purpose.",
-    answer: "CMMI stands for Capability Maturity Model Integration (developed by the Software Engineering Institute — SEI). Its purpose is to provide an integrated framework for assessing an organization's process capability/maturity and guiding systematic process and performance improvement across software and systems engineering.",
-    keyPointsVi: "CMMI = Capability Maturity Model Integration. Mục đích: cung cấp khuôn khổ tích hợp để đánh giá mức độ trưởng thành/năng lực quy trình và hướng dẫn cải tiến quy trình, nâng cao hiệu suất kỹ nghệ phần mềm và hệ thống.",
+    answer: "• CMMI: Capability Maturity Model Integration.\n• Purpose: Assess process maturity/capability and guide software and systems process improvement.",
+    keyPointsVi: "• CMMI = Capability Maturity Model Integration.\n• Mục đích: Đánh giá năng lực trưởng thành và hướng dẫn cải tiến quy trình phần mềm/hệ thống.",
     source: "Lecture 04 (Slides 21, 23, 29, 33)",
     externalNote: "Slide 21 & 23 nêu 'Capability Maturity Model' và 'integrated capability model (CMMI)'; tên đầy đủ chính thức của SEI là Capability Maturity Model Integration."
   },
@@ -48,24 +48,24 @@ window.SPQM_SHORT_ANSWERS = [
     id: 6,
     topicId: "L04",
     question: "List the traditional five CMMI maturity levels in order.",
-    answer: "1. Level 1 – Initial (ad hoc, essentially uncontrolled processes)\n2. Level 2 – Managed (project management processes defined and used; called 'Repeatable' in original CMM)\n3. Level 3 – Defined (organization-wide standard processes defined and used)\n4. Level 4 – Quantitatively Managed (process performance and quality managed quantitatively; called 'Managed' in original CMM)\n5. Level 5 – Optimizing (focus on continuous process improvement and innovation)",
-    keyPointsVi: "5 mức theo thứ tự: 1. Initial (Khởi đầu) → 2. Managed (Được quản lý [CMM cũ: Repeatable]) → 3. Defined (Được định nghĩa/chuẩn hóa) → 4. Quantitatively Managed (Quản lý định lượng [CMM cũ: Managed]) → 5. Optimizing (Tối ưu hóa).",
+    answer: "1. Initial\n2. Managed (Repeatable in CMM)\n3. Defined\n4. Quantitatively Managed (Managed in CMM)\n5. Optimizing",
+    keyPointsVi: "1. Initial → 2. Managed (CMM: Repeatable) → 3. Defined → 4. Quantitatively Managed (CMM: Managed) → 5. Optimizing.",
     source: "Lecture 04 (Slides 22, 29–30)"
   },
   {
     id: 7,
     topicId: "L05",
     question: "What does ITIL stand for historically? State its purpose.",
-    answer: "Historically, ITIL stands for Information Technology Infrastructure Library (originally developed in the UK by CCTA). Its purpose is to provide a collection of best practices and a standard approach for IT Service Management (ITSM) to ensure efficient, effective, and customer-focused delivery and continual improvement of IT services.",
-    keyPointsVi: "ITIL = Information Technology Infrastructure Library (khởi nguồn tại Anh bởi CCTA). Mục đích: cung cấp bộ thực hành tốt nhất cho Quản trị dịch vụ CNTT (ITSM), giúp cung cấp dịch vụ hiệu quả, hướng vào khách hàng và cải tiến liên tục.",
+    answer: "• ITIL: Information Technology Infrastructure Library.\n• Purpose: Provide best practices for efficient and effective IT Service Management (ITSM).",
+    keyPointsVi: "• ITIL = Information Technology Infrastructure Library.\n• Mục đích: Cung cấp bộ thực hành tốt nhất cho Quản trị dịch vụ CNTT (ITSM) hiệu quả.",
     source: "Lecture 05 (Slides 1–3, 10)"
   },
   {
     id: 8,
     topicId: "L05",
     question: "Explain the difference between an incident and a problem.",
-    answer: "• An incident is an unplanned interruption to an IT service or a reduction in service quality. Incident Management focuses on restoring normal operations as quickly as possible.\n• A problem is the underlying root cause (error in the IT infrastructure) of one or more incidents. Problem Management focuses on investigating and eliminating that underlying cause to prevent recurring incidents and minimize business impact.",
-    keyPointsVi: "• Incident (Sự cố): gián đoạn ngoài kế hoạch hoặc suy giảm chất lượng dịch vụ → mục tiêu: khôi phục dịch vụ bình thường nhanh nhất có thể.\n• Problem (Vấn đề): nguyên nhân gốc rễ (lỗi hạ tầng) gây ra một hoặc nhiều sự cố → mục tiêu: tìm và xử lý tận gốc để ngăn tái diễn.",
+    answer: "• Incident: An unplanned service interruption or quality reduction (goal: restore normal service ASAP).\n• Problem: The underlying root cause of one or more incidents (goal: eliminate the cause to prevent recurrence).",
+    keyPointsVi: "• Incident (Sự cố): Gián đoạn/giảm chất lượng dịch vụ đột xuất (cần khôi phục nhanh nhất).\n• Problem (Vấn đề): Nguyên nhân gốc gây ra sự cố (cần xử lý tận gốc để tránh lặp lại).",
     source: "Lecture 05 (Slide 6)",
     externalNote: "Slide 6 định nghĩa mục tiêu của Incident Management và Problem Management; phần giải thích phân biệt bản chất Incident vs. Problem bổ sung theo định nghĩa chuẩn ITIL."
   },
@@ -73,88 +73,88 @@ window.SPQM_SHORT_ANSWERS = [
     id: 9,
     topicId: "L06",
     question: "What does COBIT stand for historically?",
-    answer: "Historically, COBIT stands for Control Objectives for Information and Related Technology (originally developed in 1996 by ISACF/ISACA and ITGI).",
-    keyPointsVi: "COBIT = Control Objectives for Information and Related Technology (do ISACF/ISACA và ITGI phát triển từ năm 1996).",
+    answer: "Control Objectives for Information and Related Technology.",
+    keyPointsVi: "Control Objectives for Information and Related Technology.",
     source: "Lecture 06 (Slides 1–3, 7)"
   },
   {
     id: 10,
     topicId: "L06",
     question: "Explain the difference between governance and management in COBIT.",
-    answer: "• IT Governance (executive/governing-body level) evaluates stakeholder needs, sets strategic direction and priorities, aligns IT with business goals, oversees value delivery, and ensures IT-related risks are controlled.\n• IT Management (operational/execution level) plans, builds/acquires, delivers/supports, and monitors day-to-day IT processes and controls (across COBIT's domains: PO, AI, DS, ME) to execute the direction set by governance.",
-    keyPointsVi: "• Governance (Quản trị): cấp lãnh đạo đánh giá nhu cầu các bên liên quan, định hướng chiến lược, liên kết CNTT với mục tiêu kinh doanh và giám sát giá trị/rủi ro.\n• Management (Quản lý): lập kế hoạch, xây dựng/triển khai, vận hành và giám sát các quy trình CNTT hằng ngày theo định hướng của Governance.",
+    answer: "• Governance: Evaluates stakeholder needs, sets strategic direction/priorities, and oversees value and risk.\n• Management: Plans, builds, runs, and monitors IT activities to execute governance direction.",
+    keyPointsVi: "• Governance (Quản trị): Đánh giá nhu cầu, định hướng chiến lược/ưu tiên và giám sát giá trị, rủi ro.\n• Management (Quản lý): Lập kế hoạch, triển khai, vận hành và theo dõi hoạt động CNTT theo định hướng đó.",
     source: "Lecture 06 (Slides 6, 9, 13–19, 21)"
   },
   {
     id: 11,
     topicId: "L07",
     question: "What does ISO refer to? What is the purpose of the ISO 9000 family?",
-    answer: "ISO refers to the International Organization for Standardization (headquartered in Geneva, officially operating since 1947). The purpose of the ISO 9000 family is to define the framework and required elements of an effective Quality Management System (QMS) so any organization can consistently meet customer and regulatory quality requirements, enhance customer satisfaction, and achieve continual improvement.",
-    keyPointsVi: "ISO = Tổ chức Tiêu chuẩn hóa Quốc tế (International Organization for Standardization, trụ sở tại Geneva). Mục đích họ ISO 9000: cung cấp khuôn khổ và các yếu tố cho Hệ thống quản lý chất lượng (QMS) giúp thỏa mãn yêu cầu khách hàng/pháp lý và cải tiến liên tục.",
+    answer: "• ISO: International Organization for Standardization.\n• Purpose of ISO 9000 family: Provide a framework for Quality Management Systems (QMS) to consistently meet customer requirements and continually improve.",
+    keyPointsVi: "• ISO = Tổ chức Tiêu chuẩn hóa Quốc tế.\n• Mục đích họ ISO 9000: Cung cấp khuôn khổ Hệ thống quản lý chất lượng (QMS) giúp đáp ứng yêu cầu khách hàng và cải tiến liên tục.",
     source: "Lecture 07 (Slides 2–4, 9–11, 13–14)"
   },
   {
     id: 12,
     topicId: "L07",
     question: "Distinguish ISO 9000 from ISO 9001.",
-    answer: "• ISO 9000 covers Quality Management Systems — Fundamentals and Vocabulary (core concepts and terminology, as well as naming the overall family of standards); it cannot be used for certification.\n• ISO 9001 specifies the concrete Requirements for a Quality Management System (management responsibility, resource management, product/service realization, and measurement/analysis/improvement) and is the ONLY standard in the ISO 9000 family that can be used for certification.",
-    keyPointsVi: "• ISO 9000: quy định nguyên tắc cơ bản và từ vựng (Fundamentals & Vocabulary), đồng thời là tên cả họ tiêu chuẩn — KHÔNG dùng để cấp chứng nhận.\n• ISO 9001: quy định các yêu cầu cụ thể cho QMS — là tiêu chuẩn DUY NHẤT trong họ ISO 9000 dùng để đánh giá cấp chứng nhận.",
+    answer: "• ISO 9000: QMS fundamentals and vocabulary (not for certification).\n• ISO 9001: Certifiable QMS requirements (the only certifiable standard in the ISO 9000 family).",
+    keyPointsVi: "• ISO 9000: Nguyên tắc cơ bản và từ vựng (không dùng chứng nhận).\n• ISO 9001: Các yêu cầu cụ thể cho QMS (tiêu chuẩn duy nhất trong họ ISO 9000 được cấp chứng nhận).",
     source: "Lecture 07 (Slides 9, 14)"
   },
   {
     id: 13,
     topicId: "L08",
     question: "What does Six Sigma mean, and what does DMAIC stand for?",
-    answer: "Six Sigma is a customer-focused, data-driven quality management methodology (and statistical capability measure) aimed at eliminating defects and minimizing process variation ('Variation is the Enemy'). Achieving 6σ capability statistically corresponds to at most 3.4 defects per million opportunities (DPMO / PPM).\nDMAIC stands for: Define, Measure, Analyze, Improve, and Control.",
-    keyPointsVi: "Six Sigma là phương pháp quản lý chất lượng hướng khách hàng, dựa trên dữ liệu nhằm loại bỏ lỗi và giảm thiểu biến động quy trình (mức 6σ tương đương tối đa 3,4 lỗi / 1 triệu cơ hội).\nDMAIC = Define (Xác định) – Measure (Đo lường) – Analyze (Phân tích) – Improve (Cải tiến) – Control (Kiểm soát).",
+    answer: "• Six Sigma: A data-driven methodology to reduce defects (≤ 3.4 DPMO) and minimize process variation.\n• DMAIC: Define, Measure, Analyze, Improve, Control.",
+    keyPointsVi: "• Six Sigma: Phương pháp dựa trên dữ liệu để giảm lỗi (≤ 3,4 lỗi/1 triệu cơ hội) và giảm biến động quy trình.\n• DMAIC: Define – Measure – Analyze – Improve – Control.",
     source: "Lecture 08 (Slides 3, 5, 8–9, 25)"
   },
   {
     id: 14,
     topicId: "L08",
     question: "Give one example of applying Six Sigma to software development.",
-    answer: "Applying DMAIC to reduce post-release software defects:\n• Define: Set a goal to reduce defects found in production releases.\n• Measure: Collect baseline defect counts and defect density (defects/KLOC) from recent releases.\n• Analyze: Use Pareto charts and Cause-and-Effect diagrams to find top root causes (e.g., skipped code reviews or inconsistent test cases).\n• Improve: Redesign the review/testing workflow by introducing peer review checklists and automated regression tests.\n• Control: Document standard work instructions and track ongoing defect metrics/control charts to sustain the lower defect rate.",
-    keyPointsVi: "Ví dụ áp dụng DMAIC để giảm lỗi phần mềm sau phát hành: Define (đặt mục tiêu giảm lỗi release) → Measure (đo mật độ lỗi baseline) → Analyze (dùng Pareto & biểu đồ nhân quả tìm nguyên nhân gốc) → Improve (chuẩn hóa review code & test hồi quy tự động) → Control (tài liệu hóa quy trình chuẩn & theo dõi biểu đồ kiểm soát lỗi).",
+    answer: "Using DMAIC to reduce post-release defects: Define the defect target, Measure current defect density, Analyze root causes (Pareto/Cause & Effect), Improve via code reviews and automated testing, and Control with ongoing defect metrics.",
+    keyPointsVi: "Dùng DMAIC giảm lỗi sau phát hành: Define (đặt mục tiêu giảm lỗi) → Measure (đo mật độ lỗi) → Analyze (tìm nguyên nhân gốc bằng Pareto) → Improve (review code & test tự động) → Control (theo dõi chỉ số lỗi liên tục).",
     source: "Lecture 08 (Slides 9–15, 20), Lecture 13 (Slides 15, 17)"
   },
   {
     id: 15,
     topicId: "S01",
     question: "How can a team prioritize process improvement opportunities?",
-    answer: "A team can prioritize improvement opportunities by aligning them with strategic business goals and ranking candidates based on:\n1. Business impact (quality gains, cost reduction, lead time, customer satisfaction, gap size).\n2. Implementation effort and risk (people, budget, duration, probability of success, ROI).\n3. Early wins ('low-hanging fruit'): Start with easier, high-payoff improvements to build momentum before tackling more complex issues.",
-    keyPointsVi: "Ưu tiên dựa trên: (1) Liên kết mục tiêu kinh doanh và mức độ Tác động kinh doanh (Business impact); (2) Công sức, nguồn lực, rủi ro và ROI; (3) Bắt đầu từ các cơ hội dễ đạt kết quả nhanh ('low-hanging fruit') để tạo đà.",
+    answer: "Rank opportunities by business impact vs. implementation effort/risk (ROI), starting with high-impact, easier improvements (\"low-hanging fruit\") aligned with business goals.",
+    keyPointsVi: "Xếp hạng theo tác động kinh doanh so với công sức/rủi ro triển khai (ROI), ưu tiên các cơ hội tác động lớn, dễ làm trước (\"low-hanging fruit\") gắn với mục tiêu tổ chức.",
     source: "Lecture 09 (Slide 15), Lecture 08 (Slides 16–17), Lecture 11 (Slides 8–9, 19)"
   },
   {
     id: 16,
     topicId: "S02",
     question: "Identify four elements of a well-defined software process.",
-    answer: "Four essential elements of a well-defined software process are:\n1. Activities / Tasks — the clearly defined steps to be performed.\n2. Roles / Responsibilities — who performs and owns each activity (Mechanisms in IDEF0).\n3. Inputs and Entry Criteria — information, resources, or pre-conditions required before starting.\n4. Outputs / Deliverables and Exit Criteria (with Validation & Controls) — expected work products, rules/standards governing the task, and verification checks confirming completion.",
-    keyPointsVi: "4 thành phần cốt lõi (theo Process Model Elements, IDEF0 & ETVX): (1) Hoạt động/Tác vụ (Activities/Tasks), (2) Vai trò/Trách nhiệm (Roles/Mechanisms), (3) Đầu vào & Điều kiện bắt đầu (Inputs/Entry criteria), (4) Đầu ra/Sản phẩm bàn giao & Điều kiện kết thúc/Kiểm chứng (Outputs/Deliverables, Validation & Exit criteria).",
+    answer: "1. Activities / tasks\n2. Roles / responsibilities\n3. Inputs (entry criteria)\n4. Outputs / deliverables (exit criteria & validation)",
+    keyPointsVi: "1. Hoạt động/tác vụ · 2. Vai trò/trách nhiệm · 3. Đầu vào (điều kiện bắt đầu) · 4. Đầu ra/sản phẩm bàn giao (điều kiện kết thúc & kiểm chứng).",
     source: "Lecture 04 (Slides 14–15), Lecture 10 (Slides 9, 26)"
   },
   {
     id: 17,
     topicId: "S03",
     question: "Describe two methods for assessing a software process.",
-    answer: "From Lecture 11, two methods for assessing a software process are:\n1. Consultant-led (external) assessment: Independent outside experts assess processes against best practices (e.g., CMMI), providing high objectivity, overcoming organizational politics, and quickly identifying gaps and improvement plans.\n2. Self-assessment (using assessment tools/checklists): The organization's own team evaluates its processes internally using standard assessment software or checklists—inexpensive, though with less external guidance.\n(Note: During assessment execution, evidence is gathered via two main techniques: reviewing project documentation/records and conducting stakeholder interviews.)",
-    keyPointsVi: "2 phương pháp đánh giá trong Lecture 11: (1) Đánh giá do chuyên gia tư vấn dẫn dắt (Consultant-led — khách quan, vượt qua rào cản nội bộ); (2) Tự đánh giá bằng công cụ/bộ tiêu chí (Self-assessment — chi phí thấp nhưng ít hướng dẫn chuyên sâu). (Ngoài ra có phương pháp kết hợp Internal training workshop; kỹ thuật thu thập bằng chứng gồm phỏng vấn và rà soát tài liệu/hồ sơ dự án.)",
+    answer: "1. Consultant-led assessment: External experts evaluate processes objectively against best practices.\n2. Self-assessment: The internal team evaluates its own processes using assessment tools/checklists.\n(Evidence is gathered via document reviews and interviews.)",
+    keyPointsVi: "1. Đánh giá qua chuyên gia tư vấn (Consultant-led): Khách quan, chuyên sâu.\n2. Tự đánh giá (Self-assessment): Nội bộ tự chấm bằng công cụ/checklist, ít tốn kém.\n(Thu thập bằng chứng qua rà soát tài liệu và phỏng vấn.)",
     source: "Lecture 11 (Slides 11, 18)"
   },
   {
     id: 18,
     topicId: "S04",
     question: "List four components of a process improvement plan.",
-    answer: "Four key components of a process improvement plan are:\n1. Clear improvement goals/objectives (aligned with business goals, e.g., SMART-Q).\n2. Specific improvement actions/tasks designed to close identified process gaps.\n3. Assigned owners and required resources (involving process 'doers', skills, and tools).\n4. Timeline/deadlines (milestones) and measurable success metrics/targets to compare actual vs. planned progress.",
-    keyPointsVi: "4 thành phần chính của kế hoạch cải tiến: (1) Mục tiêu rõ ràng theo SMART-Q; (2) Các hành động/tác vụ cải tiến cụ thể; (3) Người chịu trách nhiệm (owners) và nguồn lực cần thiết; (4) Lịch trình/thời hạn (deadlines) và thước đo thành công.",
+    answer: "1. Clear, measurable objectives (SMART-Q)\n2. Specific improvement actions\n3. Assigned owners and resources\n4. Deadlines / milestones and success metrics",
+    keyPointsVi: "1. Mục tiêu rõ ràng, đo được (SMART-Q) · 2. Hành động cải tiến cụ thể · 3. Người phụ trách & nguồn lực · 4. Thời hạn & chỉ số đánh giá thành công.",
     source: "Lecture 12 (Slides 5, 7–15), Lecture 08 (Slide 21), Lecture 11 (Slides 10, 19)"
   },
   {
     id: 19,
     topicId: "S05",
     question: "Why should improvement progress be monitored regularly?",
-    answer: "Regular monitoring ('You can't control what you can't measure') enables a team to compare actual metrics against the baseline and target, verify whether changes are delivering the expected results, detect deviations or bottlenecks early to take corrective action, support data-driven management decisions, and sustain improvements over time.",
-    keyPointsVi: "Theo dõi định kỳ giúp so sánh kết quả thực tế với đường cơ sở và mục tiêu, kiểm chứng cải tiến có hiệu quả không, phát hiện sớm sai lệch để điều chỉnh kịp thời, hỗ trợ ra quyết định dựa trên dữ liệu và duy trì cải tiến lâu dài.",
+    answer: "To compare actual results against the baseline and target, verify that changes work, detect deviations early for corrective action, and sustain improvements.",
+    keyPointsVi: "Để so sánh thực tế với baseline và mục tiêu, kiểm chứng cải tiến có hiệu quả không, phát hiện sớm sai lệch để điều chỉnh và duy trì kết quả.",
     source: "Lecture 13 (Slides 3, 9, 11–13, 18), Lecture 02 (Slides 16–18), Lecture 12 (Slides 15–16)"
   }
 ];
