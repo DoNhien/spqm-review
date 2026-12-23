@@ -171,29 +171,29 @@ window.SPQM_ESSAYS = [
       {
         label: "a",
         prompt: "Identify two problems in the current process.",
-        answer: "1. Inconsistent, undefined testing process: Testing is performed informally without standardized steps, checklists, or clear entry/exit criteria, so test coverage varies across releases.\n2. High rate of post-release (escaped) defects: Defects are not detected early before release, resulting in costly rework, customer dissatisfaction, and higher Cost of Poor Quality (defects found after release cost 40–1000x more to fix than at requirements).",
-        answerVi: "1. Quy trình kiểm thử không chuẩn hóa/tự phát, thiếu các bước và tiêu chí đầu vào/đầu ra rõ ràng.\n2. Tỷ lệ lỗi lọt ra sau phát hành cao, gây tốn kém chi phí sửa lỗi/làm lại (quy tắc 10-to-1 / chi phí chất lượng kém) và giảm hài lòng khách hàng.",
+        answer: "1. No standardized testing process or clear entry/exit criteria.\n2. High post-release defects, causing rework and poor quality.",
+        answerVi: "1. Thiếu quy trình kiểm thử chuẩn và tiêu chí đầu vào/đầu ra.\n2. Nhiều lỗi lọt ra sau phát hành, gây làm lại (rework) và giảm chất lượng.",
         source: "Lecture 02 (Slides 6–7), Lecture 03 (Slides 7–8), Lecture 04 (Slides 7, 16–17)"
       },
       {
         label: "b",
         prompt: "Suggest two actions to improve testing.",
-        answer: "1. Define and standardize a formal testing process (using ETVX or process models): Document clear entry criteria, test data preparation, module/system test execution, regression testing, and release exit criteria/checklists.\n2. Introduce peer reviews and automated/repeatable test harnesses (plus team training): Review test cases and code before release, maintain reusable regression tests, and train developers and testers to follow the standard process consistently.",
-        answerVi: "1. Chuẩn hóa quy trình kiểm thử (theo ETVX / quy trình kiểm thử chuẩn): quy định rõ điều kiện đầu vào, chuẩn bị dữ liệu test, chạy test hồi quy và tiêu chí xuất xưởng (exit criteria).\n2. Áp dụng review chéo, bộ kiểm thử tự động/hồi quy lặp lại được và đào tạo nhóm tuân thủ thống nhất.",
+        answer: "1. Standardize the testing process with clear steps, checklists, and release exit criteria (e.g., ETVX).\n2. Add peer reviews, repeatable regression tests, and team training.",
+        answerVi: "1. Chuẩn hóa quy trình kiểm thử với các bước, checklist và tiêu chí xuất xưởng (ETVX).\n2. Áp dụng review chéo, kiểm thử hồi quy lặp lại và đào tạo nhóm.",
         source: "Lecture 04 (Slides 16–18), Lecture 10 (Slides 26–33), Lecture 09 (Slide 8)"
       },
       {
         label: "c",
         prompt: "Identify who should be responsible for these actions.",
-        answer: "• QA / Test Engineers and Developers ('Process Doers'): Responsible for designing/reviewing test cases, executing standardized and regression tests, and logging test results.\n• Project Manager / QA Lead (backed by Senior Management): Responsible for approving testing standards, enforcing release exit criteria, providing time/training/tools, and reviewing quality metrics.",
-        answerVi: "• Kỹ sư QA/Tester và Lập trình viên ('Process Doers'): trực tiếp xây dựng test case, thực thi kiểm thử chuẩn hóa và ghi nhận kết quả.\n• Quản lý dự án / Trưởng nhóm QA (cùng lãnh đạo cấp cao): phê duyệt chuẩn kiểm thử, cấp nguồn lực/đào tạo, kiểm soát điều kiện phát hành và theo dõi chỉ số chất lượng.",
+        answer: "• QA/Test Engineers & Developers (\"process doers\"): Execute standard tests and reviews.\n• Project Manager / QA Lead: Approve standards, enforce exit criteria, and provide training/tools.",
+        answerVi: "• QA/Tester & Lập trình viên: Thực thi kiểm thử chuẩn và review.\n• Quản lý dự án / Trưởng nhóm QA: Phê duyệt chuẩn, cấp nguồn lực và kiểm soát phát hành.",
         source: "Lecture 04 (Slides 15–16), Lecture 12 (Slide 5), Lecture 09 (Slide 9)"
       },
       {
         label: "d",
         prompt: "Suggest two metrics to evaluate improvement.",
-        answer: "1. Post-release defect density (defects per KLOC) or Escaped Defect Percentage — measures whether fewer defects reach end users after release compared to the baseline.\n2. Pre-release defect detection rate (errors uncovered before release) or Rework effort (person-hours spent fixing release defects) — tracks how effectively testing catches defects early and reduces wasted effort.",
-        answerVi: "1. Mật độ lỗi sau phát hành (defects/KLOC) hoặc Tỷ lệ lỗi lọt ra sau phát hành (Escaped defect percentage).\n2. Số lỗi phát hiện được trước phát hành hoặc Công sức làm lại/sửa lỗi (rework effort) so với baseline.",
+        answer: "1. Post-release defect density (defects/KLOC) or escaped defect percentage.\n2. Number of defects caught before release (or rework effort).",
+        answerVi: "1. Mật độ lỗi sau phát hành (defects/KLOC) hoặc tỷ lệ lỗi lọt ra sau phát hành.\n2. Số lỗi phát hiện trước phát hành (hoặc công sức sửa lỗi/rework).",
         source: "Lecture 13 (Slides 5, 15, 17), Lecture 04 (Slide 11)"
       }
     ]
@@ -209,30 +209,30 @@ window.SPQM_ESSAYS = [
       {
         label: "a",
         prompt: "Explain what an incident is and give an example from the scenario.",
-        answer: "An incident is an unplanned interruption to an IT service or a reduction in the quality of an IT service; Incident Management focuses on restoring normal operations as quickly as possible.\n• Example from the scenario: A user reporting a sudden service interruption (system outage) or abnormally slow system performance that disrupts normal work.",
-        answerVi: "Sự cố (Incident) là gián đoạn ngoài kế hoạch hoặc suy giảm chất lượng của dịch vụ CNTT.\n• Ví dụ trong tình huống: báo cáo hệ thống bị gián đoạn (ngừng hoạt động) hoặc hiệu năng hệ thống chạy chậm bất thường.",
+        answer: "• Incident: An unplanned service interruption or drop in service quality.\n• Example: A user reports a sudden service outage or slow system performance.",
+        answerVi: "• Incident (Sự cố): Gián đoạn ngoài kế hoạch hoặc suy giảm chất lượng dịch vụ.\n• Ví dụ: Báo cáo hệ thống bị gián đoạn hoặc chạy chậm bất thường.",
         source: "Lecture 05 (Slide 6)",
         externalNote: "Định nghĩa bản chất 'unplanned interruption / reduction in quality' bổ sung theo chuẩn ITIL đi kèm mục tiêu Incident Management ở Slide 6."
       },
       {
         label: "b",
         prompt: "Explain what a problem is in ITIL.",
-        answer: "In ITIL, a problem is the underlying root cause (error in the IT infrastructure) responsible for one or more recurring incidents. Problem Management aims to investigate those root causes and prevent or minimize the adverse business effects of errors in the IT infrastructure.",
-        answerVi: "Trong ITIL, vấn đề (Problem) là nguyên nhân gốc rễ (lỗi hạ tầng CNTT) gây ra một hoặc nhiều sự cố lặp lại. Problem Management nhằm tìm nguyên nhân gốc để ngăn ngừa và giảm thiểu tác động tiêu cực.",
+        answer: "A problem is the underlying root cause (IT infrastructure error) behind one or more incidents, managed to prevent recurrence.",
+        answerVi: "Problem (Vấn đề) là nguyên nhân gốc rễ (lỗi hạ tầng CNTT) gây ra một hoặc nhiều sự cố, cần xử lý để tránh lặp lại.",
         source: "Lecture 05 (Slide 6)"
       },
       {
         label: "c",
         prompt: "Suggest two actions to improve the support process.",
-        answer: "1. Strengthen Service Desk & Incident Management workflows: Log, categorize, and prioritize all reports through a single Service Desk point of contact and document quick workarounds/escalation rules to restore service faster.\n2. Apply Problem Management and Capacity/Availability Management: Perform root-cause analysis on the repeated slowdowns and outages (e.g., bottlenecked servers, configuration errors) and deploy permanent fixes via Change Management.",
-        answerVi: "1. Chuẩn hóa Service Desk & quy trình Incident Management: tiếp nhận, phân loại, ưu tiên tập trung và có phương án xử lý tạm thời/chuyển cấp nhanh để khôi phục dịch vụ.\n2. Áp dụng Problem Management kết hợp Capacity & Availability Management: phân tích nguyên nhân gốc rễ của việc chậm/gián đoạn lặp lại và sửa triệt để qua Change Management.",
+        answer: "1. Standardize Service Desk & Incident Management to log, prioritize, and restore service quickly.\n2. Use Problem Management (with Capacity/Availability Management) to find root causes and apply permanent fixes.",
+        answerVi: "1. Chuẩn hóa Service Desk & Incident Management để tiếp nhận, ưu tiên và khôi phục nhanh.\n2. Áp dụng Problem Management (cùng Capacity/Availability) để tìm nguyên nhân gốc và sửa triệt để.",
         source: "Lecture 05 (Slides 6–8, 18)"
       },
       {
         label: "d",
         prompt: "Suggest two measures to monitor service quality.",
-        answer: "1. Mean Time to Restore Service (MTRS) / Average Incident Resolution Time (and SLA compliance rate) — measures support efficiency and adherence to agreed service levels.\n2. System availability / uptime percentage (or number of recurring incidents per month) — measures service stability and whether underlying problems have been resolved.",
-        answerVi: "1. Thời gian khôi phục dịch vụ trung bình (MTRS / Incident resolution time) hoặc Tỷ lệ đáp ứng SLA.\n2. Tỷ lệ sẵn sàng/uptime của hệ thống hoặc Số lượng sự cố lặp lại mỗi tháng.",
+        answer: "1. Mean Time to Restore Service (MTRS) / average incident resolution time (or SLA compliance rate).\n2. System availability (uptime %) or number of recurring incidents per month.",
+        answerVi: "1. Thời gian khôi phục dịch vụ trung bình (MTRS) hoặc tỷ lệ đạt SLA.\n2. Tỷ lệ sẵn sàng (uptime %) hoặc số sự cố lặp lại mỗi tháng.",
         source: "Lecture 05 (Slides 8, 19)"
       }
     ]
@@ -248,29 +248,29 @@ window.SPQM_ESSAYS = [
       {
         label: "a",
         prompt: "For Step 1, identify two issues and select one priority.",
-        answer: "• Two issues: (1) Unclear task definitions, scope, and ownership; (2) Lack of progress tracking and schedule monitoring.\n• Selected priority: Prioritize clarifying and defining tasks first (as 'low-hanging fruit' with high business impact), because a team cannot accurately track or measure progress until tasks, deliverables, owners, and deadlines are clearly defined.",
-        answerVi: "• 2 vấn đề: (1) Đầu việc, phạm vi và người phụ trách không rõ ràng; (2) Không theo dõi/giám sát tiến độ.\n• Chọn ưu tiên: Ưu tiên làm rõ và chuẩn hóa đầu việc trước (cơ hội dễ làm, tác động lớn — 'low-hanging fruit'), vì phải định nghĩa rõ việc thì mới đo lường/theo dõi tiến độ chính xác được.",
+        answer: "• Two issues: (1) Unclear tasks/ownership; (2) No progress monitoring.\n• Priority: Clarify tasks first (high impact, \"low-hanging fruit\"), because progress cannot be tracked until tasks and deadlines are clearly defined.",
+        answerVi: "• 2 vấn đề: (1) Đầu việc/trách nhiệm không rõ; (2) Không theo dõi tiến độ.\n• Ưu tiên: Làm rõ đầu việc trước (\"low-hanging fruit\"), vì phải rõ việc mới theo dõi tiến độ được.",
         source: "Lecture 09 (Slide 15), Lecture 04 (Slide 10), Lecture 08 (Slides 16–17)"
       },
       {
         label: "b",
         prompt: "For Step 2, describe a simple improved task management process.",
-        answer: "Using the ETVX / process-model structure:\n• Entry Criteria (Inputs): Approved requirements/user stories, available team resources, and target schedule.\n• Tasks (Activities & Roles): Break work into clear tasks, assign one owner, estimate effort, set due dates, and update status regularly on a shared task board.\n• Validation: Team Lead / Project Manager reviews completed deliverables against acceptance criteria and compares actual progress against plan.\n• Exit Criteria (Outputs): Verified task output signed off, actual completion time logged for future estimates, and status marked Complete.",
-        answerVi: "Thiết kế quy trình quản lý công việc đơn giản theo ETVX:\n• Entry (Đầu vào): yêu cầu đã duyệt, nguồn lực, mốc thời gian.\n• Task (Thực hiện): chia nhỏ đầu việc rõ ràng, gán 1 người phụ trách, ước lượng thời gian, cập nhật trạng thái trên bảng công việc.\n• Validation (Kiểm chứng): đối chiếu sản phẩm với yêu cầu và so sánh tiến độ thực tế vs kế hoạch.\n• Exit (Đầu ra): nghiệm thu hoàn thành và lưu lại thời gian thực tế để ước lượng cho dự án sau.",
+        answer: "Using ETVX:\n• Entry: Approved requirements and schedule.\n• Tasks: Break into clear tasks, assign one owner, estimate effort, and track status on a shared board.\n• Validation: Team lead verifies output and checks actual vs. planned progress.\n• Exit: Sign off deliverable and log actual completion time.",
+        answerVi: "Theo ETVX: Entry (yêu cầu & lịch trình) → Tasks (chia việc rõ, gán 1 người làm, cập nhật bảng tiến độ) → Validation (duyệt kết quả & so thực tế vs kế hoạch) → Exit (nghiệm thu & lưu thời gian thực tế).",
         source: "Lecture 10 (Slides 4, 26–33), Lecture 04 (Slides 14–15)"
       },
       {
         label: "c",
         prompt: "For Steps 3 and 4, explain how to assess the current process and propose two improvement actions.",
-        answer: "• Step 3 (Assess): Gather evidence by reviewing past project records/schedules (planned vs. actual dates) and interviewing team members and managers to identify root weaknesses and gaps against best practices (e.g., CMMI Project Planning & Monitoring).\n• Step 4 (Improvement Plan — two SMART-Q actions):\n  1. Standardize task definition: Require every task to specify scope, owner, estimate, and due date on a shared board within 30 days (Owner: Team Lead).\n  2. Establish weekly progress tracking: Conduct weekly actual-vs-plan milestone reviews and log corrective actions whenever tasks slip by >10% (Owner: Project Manager).",
-        answerVi: "• Bước 3 (Đánh giá): Thu thập bằng chứng bằng cách rà soát hồ sơ/lịch trình dự án cũ và phỏng vấn thành viên để xác định điểm yếu và khoảng trống.\n• Bước 4 (Kế hoạch cải tiến — 2 hành động theo SMART-Q):\n  1. Chuẩn hóa mô tả tác vụ (rõ phạm vi, người làm, ước lượng, hạn chót) cho 100% đầu việc trong 1 tháng.\n  2. Họp rà soát tiến độ thực tế so với kế hoạch hằng tuần và lập hành động khắc phục ngay khi có dấu hiệu trễ.",
+        answer: "• Step 3 (Assess): Review past project schedules/records and interview team members to identify gaps.\n• Step 4 (Improvement Plan — 2 actions):\n  1. Standardize task templates (scope, owner, due date) for all tasks within 30 days.\n  2. Hold weekly actual-vs-plan progress reviews with corrective actions for delays.",
+        answerVi: "• Bước 3 (Đánh giá): Rà soát hồ sơ/lịch trình dự án cũ và phỏng vấn nhóm để tìm điểm yếu.\n• Bước 4 (Kế hoạch — 2 hành động): (1) Chuẩn hóa mẫu đầu việc (phạm vi, người làm, hạn chót) trong 30 ngày; (2) Rà soát tiến độ hằng tuần và khắc phục ngay khi trễ.",
         source: "Lecture 11 (Slides 18–19), Lecture 12 (Slides 7–15), Lecture 04 (Slide 30)"
       },
       {
         label: "d",
         prompt: "For Step 5, suggest two metrics to measure improvement.",
-        answer: "1. On-Time Delivery (OTD) / Schedule Conformance Rate — percentage of tasks or projects completed on or before their promised deadline.\n2. Schedule Variance / Duration Estimation Accuracy — difference between estimated and actual time/effort required to finish tasks.",
-        answerVi: "1. Tỷ lệ giao hàng đúng hạn (On-Time Delivery / Schedule conformance).\n2. Độ lệch tiến độ (Schedule variance) hoặc Độ chính xác ước lượng thời gian (Duration estimation accuracy).",
+        answer: "1. On-Time Delivery (OTD) / schedule conformance rate.\n2. Schedule variance (or duration estimation accuracy).",
+        answerVi: "1. Tỷ lệ giao hàng đúng hạn (On-Time Delivery / Schedule conformance).\n2. Độ lệch tiến độ (Schedule variance) hoặc độ chính xác ước lượng thời gian.",
         source: "Lecture 13 (Slides 5, 15, 23), Lecture 08 (Slide 21)"
       }
     ]
@@ -286,29 +286,29 @@ window.SPQM_ESSAYS = [
       {
         label: "a",
         prompt: "What does CMMI stand for?",
-        answer: "CMMI stands for Capability Maturity Model Integration.",
-        answerVi: "CMMI là viết tắt của Capability Maturity Model Integration (Mô hình tích hợp trưởng thành năng lực).",
+        answer: "Capability Maturity Model Integration.",
+        answerVi: "Capability Maturity Model Integration.",
         source: "Lecture 04 (Slides 21, 23)"
       },
       {
         label: "b",
         prompt: "What is the main purpose of CMMI?",
-        answer: "The main purpose of CMMI is to assess an organization's process maturity/capability and guide systematic software and systems engineering process improvement through well-defined process areas, goals, and good practices.",
-        answerVi: "Mục đích chính của CMMI là đánh giá năng lực trưởng thành quy trình và định hướng cải tiến quy trình phát triển phần mềm/hệ thống một cách bài bản thông qua các vùng quy trình, mục tiêu và thực hành tốt.",
+        answer: "Assess an organization's process maturity/capability and guide systematic software and systems process improvement.",
+        answerVi: "Đánh giá năng lực trưởng thành và hướng dẫn cải tiến quy trình phần mềm/hệ thống bài bản.",
         source: "Lecture 04 (Slides 21, 23–24, 33)"
       },
       {
         label: "c",
         prompt: "Name the five CMMI maturity levels (Levels 1–5).",
-        answer: "Level 1 – Initial\nLevel 2 – Managed (Repeatable in original CMM)\nLevel 3 – Defined\nLevel 4 – Quantitatively Managed (Managed in original CMM)\nLevel 5 – Optimizing",
-        answerVi: "Mức 1 – Initial | Mức 2 – Managed | Mức 3 – Defined | Mức 4 – Quantitatively Managed | Mức 5 – Optimizing.",
+        answer: "1. Initial\n2. Managed (Repeatable in CMM)\n3. Defined\n4. Quantitatively Managed (Managed in CMM)\n5. Optimizing",
+        answerVi: "1. Initial → 2. Managed (CMM: Repeatable) → 3. Defined → 4. Quantitatively Managed (CMM: Managed) → 5. Optimizing.",
         source: "Lecture 04 (Slides 22, 29–30)"
       },
       {
         label: "d",
         prompt: "Suggest two actions to improve the company’s software process.",
-        answer: "1. Adopt Level 2 (Managed) project management practices: Implement Project Planning, Requirements Management, and Project Monitoring & Control so teams create realistic schedules, track progress against plans, and take corrective action when deviations occur.\n2. Establish Level 3 (Defined) organization-wide standard processes: Create an Organizational Process Definition (standard development procedures, templates, and roles shared across all teams) supported by Organizational Training.",
-        answerVi: "1. Áp dụng các vùng quy trình Mức 2 (Managed): Lập kế hoạch dự án (Project Planning), Quản lý yêu cầu và Theo dõi & Kiểm soát dự án để kiểm soát hạn chót.\n2. Xây dựng chuẩn Mức 3 (Defined): Thiết lập bộ quy trình chuẩn dùng chung toàn công ty (Organizational Process Definition) kết hợp đào tạo thống nhất (Organizational Training) để các nhóm không còn làm tự phát mỗi nơi một kiểu.",
+        answer: "1. Apply Level 2 (Managed) practices: Project Planning and Project Monitoring & Control to meet deadlines.\n2. Establish Level 3 (Defined) standard processes: Create an organization-wide standard development process with team training.",
+        answerVi: "1. Áp dụng Mức 2 (Managed): Lập kế hoạch dự án và Theo dõi/Kiểm soát tiến độ để giữ hạn chót.\n2. Thiết lập Mức 3 (Defined): Ban hành quy trình phát triển chuẩn toàn công ty kèm đào tạo thống nhất.",
         source: "Lecture 04 (Slides 25, 27, 29–30)"
       }
     ]
@@ -324,29 +324,29 @@ window.SPQM_ESSAYS = [
       {
         label: "a",
         prompt: "What does ITIL stand for?",
-        answer: "ITIL stands for Information Technology Infrastructure Library.",
-        answerVi: "ITIL là viết tắt của Information Technology Infrastructure Library.",
+        answer: "Information Technology Infrastructure Library.",
+        answerVi: "Information Technology Infrastructure Library.",
         source: "Lecture 05 (Slides 1–2)"
       },
       {
         label: "b",
         prompt: "What is the purpose of incident management?",
-        answer: "The purpose of Incident Management is to restore normal IT service operations as quickly as possible and minimize the adverse impact of service disruptions on users and business operations.",
-        answerVi: "Mục đích của Quản lý sự cố (Incident Management) là khôi phục hoạt động dịch vụ CNTT bình thường nhanh nhất có thể và giảm thiểu ảnh hưởng tiêu cực tới người dùng.",
+        answer: "Restore normal IT service operations as quickly as possible and minimize business/user impact.",
+        answerVi: "Khôi phục dịch vụ CNTT bình thường nhanh nhất có thể và giảm thiểu ảnh hưởng tới người dùng.",
         source: "Lecture 05 (Slide 6)"
       },
       {
         label: "c",
         prompt: "Suggest two actions the support team should take.",
-        answer: "1. Consolidate tickets & restore access quickly (Service Desk / Incident Management): Link all duplicate student reports to a single major incident, notify students of the outage status, and apply an immediate workaround or recovery procedure to restore system access as fast as possible.\n2. Investigate and eliminate the root cause (Problem & Change Management): Once access is restored, escalate to Problem Management to diagnose why the outage occurred (e.g., server overload, authentication failure, or bad deployment) and apply an authorized permanent fix through Change Management.",
-        answerVi: "1. Gom nhóm phiếu báo lỗi & khôi phục nhanh (Service Desk / Incident Management): liên kết các báo cáo trùng lặp thành một sự cố lớn, thông báo trạng thái cho sinh viên và áp dụng biện pháp khắc phục/dự phòng nhanh để mở lại truy cập.\n2. Tìm và xử lý nguyên nhân gốc (Problem & Change Management): chuyển sang Problem Management để tìm nguyên nhân tận gốc (quá tải máy chủ, lỗi đăng nhập, lỗi cấu hình...) và sửa vĩnh viễn qua Change Management.",
+        answer: "1. Incident Management (Service Desk): Group duplicate student tickets into one major incident, notify users, and restore access quickly.\n2. Problem & Change Management: Investigate the root cause of the outage and deploy an authorized permanent fix.",
+        answerVi: "1. Incident Management: Gom các báo lỗi trùng thành một sự cố lớn, thông báo sinh viên và khôi phục truy cập nhanh.\n2. Problem & Change Management: Tìm nguyên nhân gốc và sửa triệt để có kiểm soát.",
         source: "Lecture 05 (Slides 6–7, 18)"
       },
       {
         label: "d",
         prompt: "Suggest one metric to evaluate incident management.",
-        answer: "Mean Time to Restore Service (MTRS) / Average Incident Resolution Time (elapsed time from reporting to service restoration) — or the percentage of incidents resolved within agreed SLA target times.",
-        answerVi: "Thời gian khôi phục dịch vụ trung bình (MTRS / Average Incident Resolution Time) hoặc Tỷ lệ sự cố được xử lý đúng hạn theo cam kết SLA.",
+        answer: "Mean Time to Restore Service (MTRS) / average incident resolution time (or % of incidents resolved within SLA).",
+        answerVi: "Thời gian khôi phục dịch vụ trung bình (MTRS) hoặc tỷ lệ sự cố xử lý đúng hạn SLA.",
         source: "Lecture 05 (Slides 8, 19)"
       }
     ]
@@ -362,29 +362,29 @@ window.SPQM_ESSAYS = [
       {
         label: "a",
         prompt: "What does COBIT stand for?",
-        answer: "COBIT stands for Control Objectives for Information and Related Technology.",
-        answerVi: "COBIT là viết tắt của Control Objectives for Information and Related Technology.",
+        answer: "Control Objectives for Information and Related Technology.",
+        answerVi: "Control Objectives for Information and Related Technology.",
         source: "Lecture 06 (Slides 1–2, 7)"
       },
       {
         label: "b",
         prompt: "What is the main purpose of COBIT?",
-        answer: "The main purpose of COBIT is to provide an authoritative, comprehensive framework of good practices and IT control objectives for IT governance, management, risk management, and auditing—bridging business risks, technical issues, control needs, and performance measurement so IT supports enterprise goals.",
-        answerVi: "Mục đích chính của COBIT là cung cấp khuôn khổ các thực hành tốt và mục tiêu kiểm soát cho quản trị, quản lý, kiểm soát rủi ro và kiểm toán CNTT, giúp CNTT hỗ trợ và tối đa hóa giá trị cho doanh nghiệp.",
+        answer: "Provide a framework of good practices and control objectives for IT governance, management, risk control, and auditing so IT supports business goals.",
+        answerVi: "Cung cấp khuôn khổ thực hành tốt và mục tiêu kiểm soát cho quản trị, quản lý, kiểm soát rủi ro và kiểm toán CNTT gắn với mục tiêu kinh doanh.",
         source: "Lecture 06 (Slides 4, 7, 19)"
       },
       {
         label: "c",
         prompt: "Explain one difference between IT governance and IT management.",
-        answer: "IT Governance sets strategic direction, aligns IT with business objectives, and oversees value delivery and risk at the executive/board level, whereas IT Management plans, builds/acquires, delivers/supports, and monitors day-to-day IT processes and controls to execute that direction.",
-        answerVi: "Quản trị CNTT (IT Governance) tập trung ở cấp lãnh đạo để định hướng chiến lược, liên kết mục tiêu và giám sát giá trị/rủi ro; còn Quản lý CNTT (IT Management) tập trung lập kế hoạch, triển khai, vận hành và kiểm soát các hoạt động CNTT hằng ngày theo định hướng đó.",
+        answer: "Governance evaluates stakeholder needs, sets direction, and oversees value/risk at the executive level; Management plans, builds, runs, and monitors daily IT operations to follow that direction.",
+        answerVi: "Governance (cấp lãnh đạo) định hướng chiến lược và giám sát giá trị/rủi ro; Management lập kế hoạch, triển khai, vận hành và theo dõi hoạt động CNTT hằng ngày.",
         source: "Lecture 06 (Slides 6, 13–19)"
       },
       {
         label: "d",
         prompt: "Suggest two controls to address the company’s problems.",
-        answer: "1. Clear IT Organization & Role Definition (COBIT PO4 – Define the IT organisation and relationships): Formally define and communicate IT roles, ownership, and accountability across the organization.\n2. System Security & Access Authorization Controls (COBIT DS5 – Ensure systems security, protecting Confidentiality): Require formal approval before granting access, enforce role-based least-privilege permissions, and monitor/audit access logs regularly (COBIT M1/M2).",
-        answerVi: "1. Phân định rõ cơ cấu tổ chức, vai trò và trách nhiệm CNTT (quy trình PO4 trong COBIT).\n2. Áp dụng kiểm soát bảo mật và phân quyền truy cập (quy trình DS5 & tiêu chí Confidentiality trong COBIT): yêu cầu phê duyệt trước khi cấp quyền, phân quyền theo vai trò (least privilege) và định kỳ kiểm tra/giám sát nhật ký truy cập (M1/M2).",
+        answer: "1. Role & responsibility control (PO4): Clearly define and communicate IT roles and accountability.\n2. Access security control (DS5): Require authorization before granting access, enforce role-based permissions, and audit access logs.",
+        answerVi: "1. Kiểm soát vai trò & trách nhiệm (PO4): Phân định rõ trách nhiệm và quyền hạn CNTT.\n2. Kiểm soát truy cập & bảo mật (DS5): Yêu cầu phê duyệt cấp quyền, phân quyền theo vai trò và kiểm tra nhật ký truy cập.",
         source: "Lecture 06 (Slides 11, 22)"
       }
     ]
@@ -400,29 +400,29 @@ window.SPQM_ESSAYS = [
       {
         label: "a",
         prompt: "What is the main purpose of the ISO 9000 family?",
-        answer: "The main purpose of the ISO 9000 family is to provide an internationally recognized framework defining the required elements of an effective Quality Management System (QMS), enabling organizations to consistently deliver products/services that satisfy customer and regulatory requirements, enhance customer satisfaction, and achieve continual improvement.",
-        answerVi: "Mục đích chính của họ ISO 9000 là thiết lập khuôn khổ các yếu tố cần thiết của một Hệ thống quản lý chất lượng (QMS) hiệu quả, giúp doanh nghiệp cung cấp sản phẩm/dịch vụ ổn định, thỏa mãn yêu cầu khách hàng và cải tiến liên tục.",
+        answer: "Define the framework for an effective Quality Management System (QMS) so organizations consistently meet customer requirements and continually improve.",
+        answerVi: "Thiết lập khuôn khổ Hệ thống quản lý chất lượng (QMS) giúp đáp ứng nhất quán yêu cầu khách hàng và cải tiến liên tục.",
         source: "Lecture 07 (Slides 2–4, 9, 13–14)"
       },
       {
         label: "b",
         prompt: "What is the difference between ISO 9000 and ISO 9001?",
-        answer: "ISO 9000 covers QMS fundamentals and vocabulary (and names the entire family) and is NOT certifiable, whereas ISO 9001 specifies the auditable QMS requirements and is the ONLY standard in the ISO 9000 family used for certification.",
-        answerVi: "ISO 9000 quy định nguyên tắc cơ bản & từ vựng (không dùng để chứng nhận), còn ISO 9001 quy định các yêu cầu cụ thể của QMS và là tiêu chuẩn duy nhất trong họ ISO 9000 dùng để cấp chứng nhận.",
+        answer: "ISO 9000 covers QMS fundamentals and vocabulary (not certifiable); ISO 9001 specifies certifiable QMS requirements (the only certifiable standard in the family).",
+        answerVi: "ISO 9000 nêu nguyên tắc & từ vựng (không cấp chứng nhận); ISO 9001 quy định yêu cầu cụ thể cho QMS (chuẩn duy nhất dùng để chứng nhận).",
         source: "Lecture 07 (Slides 9, 14)"
       },
       {
         label: "c",
         prompt: "Suggest two actions to improve product quality.",
-        answer: "1. Enforce Process Control, Contract/Design Review, and Inspection & Testing: Formally review and confirm customer requirements, follow documented work instructions and quality plans, and verify products against documented quality criteria before release.\n2. Conduct Internal Quality Audits and Corrective Action: Systematically track non-conforming products and customer complaints, eliminate root causes to prevent recurrence, and strengthen management review and staff training.",
-        answerVi: "1. Thiết lập Kiểm soát quy trình (Process Control), Rà soát hợp đồng/yêu cầu & Kiểm tra/Kiểm thử: xác nhận rõ yêu cầu khách hàng, tuân thủ hướng dẫn công việc chuẩn và kiểm tra sản phẩm theo tiêu chí chất lượng trước khi giao.\n2. Thực hiện Đánh giá chất lượng nội bộ (Internal Quality Audit) và Hành động khắc phục (Corrective Action) để xử lý sản phẩm không phù hợp, loại bỏ nguyên nhân gốc của phàn nàn và tăng cường đào tạo.",
+        answer: "1. Enforce Process Control, requirements/design reviews, and pre-release inspection & testing.\n2. Conduct Internal Quality Audits and Corrective Action to eliminate root causes of defects and complaints.",
+        answerVi: "1. Áp dụng kiểm soát quy trình (Process Control), rà soát yêu cầu và kiểm tra/kiểm thử trước phát hành.\n2. Thực hiện đánh giá chất lượng nội bộ (Internal Audit) và hành động khắc phục (Corrective Action) để xử lý tận gốc lỗi.",
         source: "Lecture 07 (Slides 15–17)"
       },
       {
         label: "d",
         prompt: "Suggest one way to measure customer satisfaction.",
-        answer: "Collect structured Customer Satisfaction Surveys / feedback scores (e.g., Customer Satisfaction Index) after each delivery, or track the number/rate of customer complaints and product returns over time.",
-        answerVi: "Thu thập khảo sát mức độ hài lòng của khách hàng (Customer Satisfaction Survey / Index) sau mỗi lần bàn giao, hoặc theo dõi số lượng/tỷ lệ khiếu nại khách hàng theo thời gian.",
+        answer: "Customer satisfaction surveys/scores (e.g., Customer Satisfaction Index) or tracking the number of customer complaints over time.",
+        answerVi: "Khảo sát/chỉ số hài lòng khách hàng (Customer Satisfaction Index) hoặc theo dõi số lượng khiếu nại theo thời gian.",
         source: "Lecture 07 (Slide 9), Lecture 08 (Slide 22), Lecture 12 (Slide 16), Lecture 03 (Slide 8)"
       }
     ]
@@ -438,29 +438,29 @@ window.SPQM_ESSAYS = [
       {
         label: "a",
         prompt: "What is the main goal of Six Sigma?",
-        answer: "The main goal of Six Sigma is to reduce defects and minimize process variation ('Variation is the Enemy') through customer-focused, data-driven decisions to achieve breakthrough quality improvements (statistically targeting ≤ 3.4 defects per million opportunities).",
-        answerVi: "Mục tiêu chính của Six Sigma là giảm thiểu lỗi và giảm sự biến động của quy trình dựa trên dữ liệu và hướng khách hàng (hướng tới mức năng lực 6σ ≤ 3,4 lỗi/1 triệu cơ hội).",
+        answer: "Reduce defects (targeting ≤ 3.4 DPMO) and minimize process variation using data-driven decisions.",
+        answerVi: "Giảm lỗi (hướng tới ≤ 3,4 lỗi/1 triệu cơ hội) và giảm biến động quy trình dựa trên dữ liệu.",
         source: "Lecture 08 (Slides 3, 5, 8, 25)"
       },
       {
         label: "b",
         prompt: "What does DMAIC stand for?",
-        answer: "DMAIC stands for Define, Measure, Analyze, Improve, and Control.",
-        answerVi: "DMAIC = Define (Xác định) – Measure (Đo lường) – Analyze (Phân tích) – Improve (Cải tiến) – Control (Kiểm soát).",
+        answer: "Define, Measure, Analyze, Improve, Control.",
+        answerVi: "Define – Measure – Analyze – Improve – Control.",
         source: "Lecture 08 (Slide 9)"
       },
       {
         label: "c",
         prompt: "Give one example of an action in the Analyze phase and one in the Improve phase.",
-        answer: "• Analyze phase example: Perform root-cause analysis using a Pareto chart of defect categories and a Cause-and-Effect (fishbone) diagram (or FMEA) to identify which critical process inputs (KPIVs / critical Xs—such as unclear requirements or skipped reviews) cause most release defects.\n• Improve phase example: Redesign the development/testing process to address those root causes—such as introducing mandatory peer code reviews, standardized checklists (mistake-proofing), and automated regression tests—and pilot-test the improved workflow.",
-        answerVi: "• Ví dụ giai đoạn Analyze: Phân tích nguyên nhân gốc bằng biểu đồ Pareto phân loại lỗi và biểu đồ nhân quả (Cause & Effect / FMEA) để tìm ra các yếu tố đầu vào cốt lõi (critical Xs) gây nhiều lỗi nhất.\n• Ví dụ giai đoạn Improve: Thiết kế lại quy trình phát triển/kiểm thử để khắc phục nguyên nhân gốc (ví dụ: áp dụng review code bắt buộc, checklist chống sai lỗi, kiểm thử hồi quy tự động) và chạy thử nghiệm.",
+        answer: "• Analyze: Use a Pareto chart and Cause-and-Effect diagram (or FMEA) to identify root causes of release defects.\n• Improve: Introduce mandatory peer code reviews and automated regression testing to fix those causes.",
+        answerVi: "• Analyze: Dùng biểu đồ Pareto và nhân quả (Cause & Effect / FMEA) tìm nguyên nhân gốc gây lỗi.\n• Improve: Áp dụng review code bắt buộc và kiểm thử hồi quy tự động để khắc phục.",
         source: "Lecture 08 (Slides 10, 13–14)"
       },
       {
         label: "d",
         prompt: "Suggest one metric to check whether defects have decreased.",
-        answer: "Defect density (number of defects per KLOC), total defects per release / escaped defect percentage, or Defects Per Million Opportunities (DPMO / Sigma level) compared before and after improvement.",
-        answerVi: "Mật độ lỗi (defects per KLOC), số lỗi trên mỗi bản phát hành / tỷ lệ lỗi lọt ra sau phát hành, hoặc chỉ số DPMO / mức Sigma so sánh trước và sau cải tiến.",
+        answer: "Defect density (defects per KLOC), escaped defect percentage, or DPMO / Sigma level compared with the baseline.",
+        answerVi: "Mật độ lỗi (defects/KLOC), tỷ lệ lỗi lọt sau phát hành hoặc DPMO / mức Sigma so với baseline.",
         source: "Lecture 08 (Slide 8), Lecture 13 (Slides 15, 17)"
       }
     ]
