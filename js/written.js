@@ -104,8 +104,8 @@
             (essay.relatedTopics && essay.relatedTopics.includes(topicFilter));
           if (!matchesTopic) return false;
         }
-        const blob = `${essay.title} ${essay.scenario} ${essay.scenarioVi} ` +
-          essay.subquestions.map(s => `${s.prompt} ${s.answer} ${s.answerVi} ${s.source}`).join(" ");
+        const blob = `${essay.title} ${essay.titleVi || ""} ${essay.scenario} ${essay.scenarioVi} ` +
+          essay.subquestions.map(s => `${s.prompt} ${s.promptVi || ""} ${s.answer} ${s.answerVi} ${s.source}`).join(" ");
         return matchesSearch(blob);
       });
 
@@ -139,6 +139,7 @@
 
               <h3 class="qa-question" style="font-size:1.1rem;margin-bottom:6px;">
                 ${window.SPQMUI.escapeHtml(essay.title)}
+                ${showVi && essay.titleVi ? `<span style="display:block;font-size:0.88rem;font-weight:500;color:var(--text-muted);margin-top:2px;"><em>🇻🇳 ${window.SPQMUI.escapeHtml(essay.titleVi)}</em></span>` : ""}
               </h3>
 
               <div class="essay-scenario">
@@ -157,7 +158,10 @@
                   return `
                     <div class="essay-sub">
                       <div class="essay-sub-q">
-                        <span>${sub.label}) ${window.SPQMUI.escapeHtml(sub.prompt)}</span>
+                        <span>
+                          ${sub.label}) ${window.SPQMUI.escapeHtml(sub.prompt)}
+                          ${showVi && sub.promptVi ? `<span style="display:block;font-size:0.85rem;font-weight:500;color:var(--text-muted);margin-top:2px;"><em>🇻🇳 ${window.SPQMUI.escapeHtml(sub.promptVi)}</em></span>` : ""}
+                        </span>
                         <button type="button" class="master-btn ${isMastered ? "active" : ""}" data-master-kind="essay" data-master-key="${mKey}">
                           ${isMastered ? "✓ Thuộc" : "○ Chưa"}
                         </button>
